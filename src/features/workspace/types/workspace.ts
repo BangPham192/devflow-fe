@@ -5,9 +5,9 @@ export type WorkspaceRole = 'OWNER' | 'ADMIN' | 'MEMBER' | 'VIEWER';
 export type WorkspaceStatus = 'OPEN' | 'ACTIVE' | 'COMPLETED';
 
 export interface WorkspaceMemberPreview {
-  publicId: string;
-  name: string;
-  avatarUrl: string | null;
+    publicId: string;
+    name: string;
+    avatarUrl: string | null;
 }
 
 /**
@@ -23,18 +23,18 @@ export interface WorkspaceMemberPreview {
  *   - slug              no column on the workspaces table
  */
 export interface WorkspaceDto {
-  publicId: string;
-  name: string;
-  slug?: string;
-  description: string | null;
-  status: WorkspaceStatus | null;
-  myRole?: WorkspaceRole;
-  memberCount?: number;
-  memberPreviews?: WorkspaceMemberPreview[];
-  projectCount?: number;
-  openIssueCount?: number;
-  createdAt: string | null;
-  updatedAt: string | null;
+    publicId: string;
+    name: string;
+    slug?: string;
+    description: string | null;
+    status: WorkspaceStatus | null;
+    myRole?: WorkspaceRole;
+    memberCount?: number;
+    memberPreviews?: WorkspaceMemberPreview[];
+    projectCount?: number;
+    openIssueCount?: number;
+    createdAt: string | null;
+    updatedAt: string | null;
 }
 
 /** Which slice of workspaces a request wants — not read by the backend yet. */
@@ -42,29 +42,29 @@ export type WorkspaceScope = 'all' | 'owned' | 'joined';
 
 /** Query parameters bound to com.backend.devflow.http.PageRequestCustom, plus `scope`. */
 export interface WorkspacePageRequest {
-  page: number;
-  pageSize: number;
-  sort: string;
-  filter: string;
-  scope: WorkspaceScope;
+    page: number;
+    pageSize: number;
+    sort: string;
+    filter: string;
+    scope: WorkspaceScope;
 }
 
 export const DEFAULT_WORKSPACE_PAGE_REQUEST: WorkspacePageRequest = {
-  page: 0,
-  pageSize: 12,
-  sort: 'updatedAt,desc',
-  filter: '',
-  scope: 'all',
+    page: 0,
+    pageSize: 12,
+    sort: 'updatedAt,desc',
+    filter: '',
+    scope: 'all',
 };
 
 /** Mirrors com.backend.devflow.request.WorkspaceCreateRequest */
 export interface WorkspaceCreateRequest {
-  name: string;
-  description: string;
+    name: string;
+    description: string;
 }
 
 /** Mirrors com.backend.devflow.request.WorkspaceUpdateRequest */
 export interface WorkspaceUpdateRequest {
-  name: string;
-  description: string;
+    name: string;
+    description: string;
 }

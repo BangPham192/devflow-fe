@@ -17,28 +17,28 @@ const SCOPES: WorkspaceScope[] = ['all', 'owned', 'joined'];
  * not a bug in these counts.
  */
 export function useWorkspaceScopeCounts(reloadToken: number): ScopeCounts {
-  const [counts, setCounts] = useState<ScopeCounts>({ all: null, owned: null, joined: null });
+    const [counts, setCounts] = useState<ScopeCounts>({ all: null, owned: null, joined: null });
 
-  useEffect(() => {
-    let cancelled = false;
+    useEffect(() => {
+        let cancelled = false;
 
-    Promise.all(
-      SCOPES.map((scope) =>
-        workspaceApi
-          .list({ page: 0, pageSize: 1, sort: 'updatedAt,desc', filter: '', scope })
-          .then((page) => [scope, page.totalElements] as const)
-          .catch(() => [scope, null] as const),
-      ),
-    ).then((entries) => {
-      if (!cancelled) {
-        setCounts(Object.fromEntries(entries) as ScopeCounts);
-      }
-    });
+        Promise.all(
+            SCOPES.map((scope) =>
+                workspaceApi
+                    .list({ page: 0, pageSize: 1, sort: 'updatedAt,desc', filter: '', scope })
+                    .then((page) => [scope, page.totalElements] as const)
+                    .catch(() => [scope, null] as const),
+            ),
+        ).then((entries) => {
+            if (!cancelled) {
+                setCounts(Object.fromEntries(entries) as ScopeCounts);
+            }
+        });
 
-    return () => {
-      cancelled = true;
-    };
-  }, [reloadToken]);
+        return () => {
+            cancelled = true;
+        };
+    }, [reloadToken]);
 
-  return counts;
+    return counts;
 }

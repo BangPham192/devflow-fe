@@ -2,10 +2,10 @@ import { Tag } from 'antd';
 import type { WorkspaceRole } from '../types/workspace';
 
 const ROLE_COLOR: Record<WorkspaceRole, string> = {
-  OWNER: 'blue',
-  ADMIN: 'green',
-  MEMBER: 'default',
-  VIEWER: 'default',
+    OWNER: 'blue',
+    ADMIN: 'green',
+    MEMBER: 'default',
+    VIEWER: 'default',
 };
 
 /**
@@ -14,9 +14,9 @@ const ROLE_COLOR: Record<WorkspaceRole, string> = {
  * as a real answer rather than as missing data.
  */
 export default function WorkspaceRoleBadge({ role }: { role: WorkspaceRole | undefined }) {
-  if (!role) {
-    return null;
-  }
-  const label = role.charAt(0) + role.slice(1).toLowerCase();
-  return <Tag color={ROLE_COLOR[role]}>{label}</Tag>;
+    if (!role) {
+        return null;
+    }
+    const label = role.charAt(0) + role.slice(1).toLowerCase();
+    return <Tag color={ROLE_COLOR[role]}>{label}</Tag>;
 }

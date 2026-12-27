@@ -2,17 +2,17 @@ import type { WorkspaceRole } from './workspace';
 
 /** Mirrors com.backend.devflow.dtos.WorkspaceMemberDto */
 export interface WorkspaceMemberDto {
-  userId: string;
-  username: string;
-  email: string;
-  avatarUrl: string | null;
-  roleName: WorkspaceRole;
-  joinedAt: string | null;
+    userId: string;
+    username: string;
+    email: string;
+    avatarUrl: string | null;
+    roleName: WorkspaceRole;
+    joinedAt: string | null;
 }
 
 /** Mirrors com.backend.devflow.request.UpdateWorkspaceMemberRequest */
 export interface UpdateWorkspaceMemberRequest {
-  roleName: WorkspaceRole;
+    roleName: WorkspaceRole;
 }
 
 /**
@@ -21,6 +21,6 @@ export interface UpdateWorkspaceMemberRequest {
  * (email, roleName) so the call is ready the moment that endpoint lands.
  */
 export interface InviteMemberRequest {
-  email: string;
-  roleName: WorkspaceRole;
+    email: string;
+    roleName: WorkspaceRole;
 }
