@@ -1,4 +1,11 @@
-@tailwind base;
+/*
+ * Preflight sits in a cascade layer so that it yields to Ant Design: its
+ * `[type='button'] { background-color: transparent }` otherwise ties with antd's selectors and
+ * wins by load order, leaving primary buttons as white text on white.
+ */
+@layer preflight {
+  @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
