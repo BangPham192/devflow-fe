@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# local environment (keep an .env.example, never the real file)
+.env
+.env.*
+!.env.example
+
+# IDE and logs
+.idea/
+.vscode/
+*.log
