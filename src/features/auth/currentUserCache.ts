@@ -9,13 +9,13 @@ import type { UserDto } from './types/auth';
 let cachedUser: Promise<UserDto> | null = null;
 
 export function getCachedCurrentUser(): Promise<UserDto> {
-  cachedUser ??= authApi.getMySelf().catch((error) => {
-    cachedUser = null;
-    throw error;
-  });
-  return cachedUser;
+    cachedUser ??= authApi.getMySelf().catch((error) => {
+        cachedUser = null;
+        throw error;
+    });
+    return cachedUser;
 }
 
 export function clearCurrentUserCache(): void {
-  cachedUser = null;
+    cachedUser = null;
 }

@@ -4,8 +4,8 @@ import { getCachedCurrentUser } from '../currentUserCache';
 import type { UserDto } from '../types/auth';
 
 interface UseCurrentUserResult {
-  user: UserDto | null;
-  isLoading: boolean;
+    user: UserDto | null;
+    isLoading: boolean;
 }
 
 /**
@@ -13,33 +13,33 @@ interface UseCurrentUserResult {
  * without a name rather than surfacing an error banner for a non-critical read.
  */
 export function useCurrentUser(): UseCurrentUserResult {
-  const [user, setUser] = useState<UserDto | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+    const [user, setUser] = useState<UserDto | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    if (!getAccessToken()) {
-      setIsLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-    getCachedCurrentUser()
-      .then((data) => {
-        if (!cancelled) {
-          setUser(data);
+    useEffect(() => {
+        if (!getAccessToken()) {
+            setIsLoading(false);
+            return;
         }
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        if (!cancelled) {
-          setIsLoading(false);
-        }
-      });
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+        let cancelled = false;
+        getCachedCurrentUser()
+            .then((data) => {
+                if (!cancelled) {
+                    setUser(data);
+                }
+            })
+            .catch(() => undefined)
+            .finally(() => {
+                if (!cancelled) {
+                    setIsLoading(false);
+                }
+            });
 
-  return { user, isLoading };
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    return { user, isLoading };
 }
