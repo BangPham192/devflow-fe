@@ -7,11 +7,11 @@ import { getAccessToken } from '../features/auth';
  * rejects an expired token with 401.
  */
 export default function RequireAuth({ children }: { children: ReactElement }) {
-  const location = useLocation();
+    const location = useLocation();
 
-  if (!getAccessToken()) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  }
+    if (!getAccessToken()) {
+        return <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
+    }
 
-  return children;
+    return children;
 }
